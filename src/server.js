@@ -1,19 +1,22 @@
 import express from "express"
+import { Database } from "./database.js"
 const app = express()
 app.use(express.json())
 
-const usuarios = []
+const database = new Database
 
 app.get('/usuario', (req, res) => {
-    res.json(usuarios)
+    res.json(database.select("usuario"))
 })
 
-app.post('/usuario', (req, res) => { 
-    const {nome, idade} = req.body
-    console.log(nome, idade)
-    res.send("Você está na págona principal usando post")
-    usuarios.push({nome, idade})
+app.post('/usuario', (req, res) => {
+    const { nome, idade, email } = req.body
+    if (nome, idade, email) {
+        database.insert("usuario", { nome, idade, email })
+        return res.status(201).send("Usuário Criado")
+    }
 })
+
 
 app.listen(3333, () => {
     console.log("Servidor rodando na porta http://localhost:3333")
